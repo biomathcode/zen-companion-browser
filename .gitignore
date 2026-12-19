@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-electron/
+dist-renderer/
+release/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+video/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi

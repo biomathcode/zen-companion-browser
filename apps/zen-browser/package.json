@@ -1,0 +1,63 @@
+{
+  "name": "zen-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zen Companion Browser with SmartSpectra biometrics, <visi-avatar>, interactive meditation, and fail-closed consent.",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "vite build && tsc -p tsconfig.electron.json && npx esbuild electron/shell-preload.ts electron/tab-preload.ts --bundle --platform=node --format=cjs --external:electron --outdir=dist-electron",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0",
+    "@zen-visi/kit": "*",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "electron": "^35.1.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vitest": "^3.1.1"
+  },
+  "build": {
+    "appId": "com.zencompanion.browser",
+    "productName": "Zen Companion Browser",
+    "files": [
+      "dist-electron/**/*",
+      "dist-renderer/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Zen Companion uses the camera only with your explicit consent to measure breathing, pulse, and facial mood signals in memory."
+      },
+      "extraResources": [
+        {
+          "from": "../../node_modules/@smartspectra/node-sdk-darwin-${arch}/",
+          "to": "smartspectra/"
+        }
+      ]
+    },
+    "win": {
+      "extraResources": [
+        {
+          "from": "../../node_modules/@smartspectra/node-sdk-win32-${arch}/",
+          "to": "smartspectra/"
+        }
+      ]
+    },
+    "linux": {
+      "extraResources": [
+        {
+          "from": "../../node_modules/@smartspectra/node-sdk-linux-${arch}/",
+          "to": "smartspectra/"
+        }
+      ]
+    }
+  }
+}

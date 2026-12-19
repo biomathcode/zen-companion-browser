@@ -1,0 +1,47 @@
+html, body { background: transparent !important; }
+body { overflow: hidden; }
+nav { background: color-mix(in srgb, var(--base) 84%, transparent); backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%); display: flex; align-items: center; gap: 4px; padding: 0 16px; height: 64px; border-bottom: 1px solid color-mix(in srgb, var(--edge) 66%, transparent); }
+#tab-strip { height: 32px; display: flex; align-items: center; gap: 5px; padding: 0 16px; overflow-x: auto; background: color-mix(in srgb, var(--base) 84%, transparent); backdrop-filter: blur(20px) saturate(145%); -webkit-backdrop-filter: blur(20px) saturate(145%); border-bottom: 1px solid color-mix(in srgb, var(--edge) 66%, transparent); }
+.tab-chip { display: inline-flex; align-items: center; gap: 8px; min-width: 90px; max-width: 220px; height: 26px; padding: 0 7px 0 11px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--quiet); font-size: .82rem; }
+.tab-chip[aria-selected="true"] { color: var(--ink); background: var(--panel); border-color: var(--edge); }
+.tab-chip .tab-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.tab-chip .tab-close { flex: 0 0 20px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; }
+#btn-new-tab { width: 27px; height: 27px; padding: 0; border-radius: 8px; font-size: 1.2rem; color: var(--ink); background: transparent; }
+#btn-new-tab:hover, .tab-close:hover { background: var(--hover); }
+#btn-home { font: 25px Georgia, serif; color: var(--ink); background: transparent; border: 0; gap: 7px; padding-left: 4px; }
+#btn-home svg { width: 29px; height: 29px; color: var(--accent); }
+form { display: flex; align-items: center; padding-left: 14px; flex: 1; min-width: 100px; margin: 0 12px; border: 1px solid var(--edge); border-radius: 30px; color: var(--quiet); background: var(--panel); }
+form:focus-within { outline: 2px solid var(--focus); }
+#url-input { width: 100%; padding-left: 10px; background: none; border: 0; outline-offset: -3px; color: var(--ink); font-size: .95rem; }
+#btn-drawer, #btn-pause { font-size: .9rem; border-radius: 24px; white-space: nowrap; }
+#btn-colors { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border-radius: 24px; font-size: .88rem; }
+#btn-colors svg { width: 17px; height: 17px; }
+#btn-drawer { margin-left: 6px; }
+#btn-pause { background: transparent; }
+#btn-pause:hover { background: var(--hover); }
+#sensing-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--quiet); }
+#sensing-dot.live, #sensing-dot.starting { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
+#sensing-dot.error { background: var(--focus); }
+#action { color: var(--accent); }
+#action:empty { display: none; }
+dialog { padding: 24px 28px; background: var(--base); color: var(--ink); border: 1px solid var(--edge); border-radius: 24px; width: min(610px, 94vw); max-height: 94vh; overscroll-behavior: contain; }
+dialog::backdrop { background: #031419b8; }
+dialog p { color: var(--quiet); margin: 8px 0; }
+label { display: flex; gap: 14px; padding: 14px 0; align-items: flex-start; border-bottom: 1px solid var(--edge); cursor: pointer; }
+label input { margin-top: 3px !important; }
+label span, #journal-box, #peek { color: var(--quiet); font-size: .92rem; }
+strong { color: var(--ink); display: block; font-size: 1rem; margin-bottom: 3px; }
+#peek { display: flex; align-items: center; gap: 16px; background: var(--panel); padding: 12px; border-radius: 14px; margin-top: 10px; overflow-wrap: anywhere; }
+video { width: 146px; border-radius: 8px; transform: scaleX(-1); }
+#peek p { margin: 0; }
+summary { cursor: pointer; padding: 12px 0; }
+#btn-revoke { margin-top: 8px; color: var(--ink); }
+.shortcut { font-size: .9rem; }
+#decisions { position: sticky; bottom: -24px; background: var(--base); padding: 14px 0; flex-wrap: wrap; }
+@media (max-width: 1020px) {
+  nav { gap: 1px; padding: 0 9px; }
+  form { margin: 0 6px; }
+  #btn-drawer, #btn-pause, #btn-colors { padding: 7px 9px; }
+}
+
+#stop-preview { margin-top: 10px; }

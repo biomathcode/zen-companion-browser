@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+  --base: #0c2028;
+  --panel: #163039;
+  --ink: #f3f9f7;
+  --quiet: #bbced0;
+  --edge: #628088;
+  --accent: #a4efda;
+  --on-accent: #092c28;
+  --focus: #ffda90;
+  --hover: #254550;
+  font: 15px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--base);
+  accent-color: var(--accent);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --base: #f4f8f5;
+  --panel: #e3eeea;
+  --ink: #0b282e;
+  --quiet: #3d5c60;
+  --edge: #738d85;
+  --accent: #086450;
+  --on-accent: #fff;
+  --focus: #904000;
+  --hover: #d4e6df;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, input { border-radius: 12px; border: 1px solid var(--edge); background: var(--panel); min-height: 40px; padding: 8px 13px; }
+button, .row, [data-icon] { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+button { font-weight: 550; }
+button:hover, select:hover { background: var(--hover); }
+button.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+button.primary:hover { filter: brightness(1.08); }
+button:disabled, select:disabled { opacity: .48; cursor: default; }
+button.icon { background: transparent; border: 0; width: 40px; padding: 0; }
+button.icon:hover:not(:disabled), button[aria-expanded=true] { background: var(--hover); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+::placeholder { color: var(--quiet); opacity: 1; }
+.row { display: flex; justify-content: space-between; }
+small, .muted { color: var(--quiet); font-size: .9rem; }
+h1 { font: 400 2rem/1.15 Georgia, serif; }
+h2 { font-size: 1rem; font-weight: 600; }
+svg { flex: none; }
+input[type=checkbox] { width: 19px; height: 19px; min-height: 0; margin: 0; flex: none; cursor: pointer; }
+@media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }

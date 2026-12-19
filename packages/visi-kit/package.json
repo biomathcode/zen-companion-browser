@@ -1,0 +1,24 @@
+{
+  "name": "@zen-visi/kit",
+  "version": "0.1.0",
+  "description": "Framework-agnostic Web Components (<visi-avatar>, <visi-feelings-graph>), mood pearls aura, and SmartSpectra affective bridge evolved from joshkim456/visi.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

@@ -1,0 +1,40 @@
+html, body { background: transparent !important; }
+main { padding: 0 20px 25px; border-left: 1px solid color-mix(in srgb, var(--edge) 72%, transparent); min-height: 100vh; background: color-mix(in srgb, var(--base) 88%, transparent); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); }
+header { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--base) 90%, transparent); backdrop-filter: blur(16px); padding: 12px 0; }
+h1 { font-size: 1.75rem; }
+section { padding: 19px 0; border-top: 1px solid var(--edge); }
+.controls { flex-wrap: wrap; margin: 14px 0 10px; }
+.controls > * { flex: 1 0 auto; }
+select, button { font-size: .92rem; padding: 8px 10px; }
+#meditation-timer, #mood-badge { color: var(--accent); font-variant-numeric: tabular-nums; }
+#privacy { background: transparent; border: 0; color: var(--accent); text-decoration: underline; padding-right: 0; }
+.viewfinder { position: relative; margin: 10px 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: radial-gradient(ellipse at bottom, #275458, #102930); }
+.viewfinder svg, #preview { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preview { transform: scaleX(-1); }
+.viewfinder svg { pointer-events: none; stroke: #b0f6e2; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.outline { fill: #9deed622; }
+.detail { opacity: .6; }
+#preview:not([hidden]) + svg { filter: drop-shadow(0 1px 2px #00191d); }
+#preview:not([hidden]) + svg .outline { fill: none; stroke-dasharray: 5 5; }
+#preview:not([hidden]) + svg .detail { display: none; }
+#setup-camera { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+#posture, #signal { font-size: .9rem; margin: 6px 0 0; }
+#signal { color: var(--accent); }
+.vitals { margin-top: 12px; display: grid; grid-template-columns: repeat(3,1fr); padding: 14px 0; background: var(--panel); border-radius: 14px; }
+.vitals div { text-align: center; color: var(--quiet); font-size: .85rem; }
+.vitals div + div { border-left: 1px solid var(--edge); }
+strong { display: block; font-size: 1.45rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+label, summary { min-height: 42px; margin-top: 8px; cursor: pointer; }
+summary { padding-top: 10px; color: var(--accent); }
+visi-feelings-graph { display: flex; height: 265px; }
+.slider { display: grid; grid-template-columns: 95px minmax(0, 1fr) 56px; gap: 4px; align-items: center; }
+input[type=range] { width: 100%; padding: 0; margin: 0; }
+output { text-align: right; font-variant-numeric: tabular-nums; color: var(--quiet); }
+#pearl-colors { border: 1px solid var(--edge); border-radius: 14px; padding: 8px 12px 12px; margin: 14px 0; }
+#pearl-colors legend { padding: 0 6px; color: var(--quiet); }
+input[type="color"] { width: 44px; height: 34px; padding: 2px; border: 1px solid var(--edge); border-radius: 8px; background: var(--panel); }
+#site-color-panel { padding: 0 12px 12px; border: 1px solid var(--edge); border-radius: 14px; margin: 14px 0; }
+#site-color-panel summary { padding: 12px 0; }
+#surface-note { margin: 4px 0 10px; font-size: .85rem; }
+#site-color-origin { overflow-wrap: anywhere; }
+#btn-gaze { margin: 15px 0 8px; }

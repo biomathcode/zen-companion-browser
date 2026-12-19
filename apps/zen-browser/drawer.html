@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:">
+    <title>Companion</title>
+    <link rel="stylesheet" href="./src/ui.css">
+    <link rel="stylesheet" href="./src/drawer.css">
+    <script type="module" src="./src/drawer.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header class="row"><h1>Companion</h1><button class="icon" id="btn-close" aria-label="Close companion" data-icon="close"></button></header>
+      <section>
+        <div class="row"><h2>Live readings</h2><button id="privacy">Camera settings</button></div>
+        <div class="viewfinder">
+          <canvas id="preview" hidden aria-label="Mirrored live camera preview"></canvas>
+          <svg viewBox="0 0 320 180" aria-hidden="true">
+            <path class="corners" d="M15 32V15H32 M288 15H305V32 M15 148V165H32 M288 165H305V148"/>
+            <path class="outline" d="M55 184Q58 139 79 133L128 117Q140 113 139 91Q131 83 129 71Q121 69 122 56L125 54C118 2 202 2 195 54L198 56Q199 69 191 71Q189 83 181 91Q180 113 192 117L241 133Q262 139 265 184"/>
+            <path class="detail" d="M139 91Q160 111 181 91M128 117Q160 148 192 117"/>
+          </svg>
+          <button id="setup-camera" class="primary" aria-haspopup="dialog">Set up camera</button>
+        </div>
+        <p id="posture">Sit upright in even light. Fit your face, shoulders and upper chest inside the outline.</p>
+        <p id="signal" class="muted" role="status">Review camera access to start a private preview.</p>
+        <p id="sensor-help" class="muted" role="status" hidden></p>
+        <div class="vitals">
+          <div>Pulse<strong id="val-pulse">—</strong>bpm</div>
+          <div>Breaths<strong id="val-breath">—</strong>per min</div>
+          <div title="Heart rate variability (RMSSD)">HRV<strong id="val-hrv">—</strong>ms</div>
+        </div>
+      </section>
+      <section>
+        <div class="row"><h2 id="breath-cue" aria-live="polite">Guided breathing</h2><span id="meditation-timer">00:00</span></div>
+        <div class="row controls">
+          <select id="pace" aria-label="Breathing pattern in seconds">
+          <option value="gentle">4 in · 6 out</option>
+          <option value="even">4 in · 4 out</option>
+          <option value="hold">4 in · 2 hold · 6 out</option>
+        </select>
+          <button class="primary" id="btn-meditate"><span id="session-action">Breathe with me</span></button>
+        </div>
+        <p class="muted">The guide sets the pace. Visi glows at your pulse rate and expands with your breath.</p>
+      </section>
+      <section>
+        <div class="row"><h2>Visi’s mood</h2><span id="mood-badge">warm</span></div>
+        <label class="row">Character<select id="figure-select"></select></label>
+        <label class="row">Mood<select id="mood-select"></select></label>
+        <details id="graph-panel">
+          <summary>Explore moods</summary>
+          <visi-feelings-graph id="feelings-graph" theme="dark"></visi-feelings-graph>
+        </details>
+      </section>
+      <section>
+        <h2>Appearance</h2>
+        <label class="row">Theme<select id="theme-select"><option value="dark">Night</option><option value="light">Day</option></select></label>
+        <label class="row">Web pages<select id="glass-mode"><option value="behind">Avatar behind pages</option><option value="off">Original page</option><option value="adaptive">Adaptive glass</option><option value="frosted">Frosted glass</option></select></label>
+        <label class="slider">Avatar size<input id="glass-zoom" type="range" min="100" max="260"><output id="glass-zoom-val"></output></label>
+        <label class="row">Show eyes<input id="avatar-eyes" type="checkbox" checked></label>
+        <label class="row">Show smile<input id="avatar-mouth" type="checkbox" checked></label>
+        <label class="slider">Avatar color<input id="avatar-hue" type="range" min="0" max="360" value="0"><output id="avatar-hue-val">0°</output></label>
+        <fieldset id="pearl-colors"><legend>Mood pearl colors</legend>
+          <label class="row">Pearl 1<input type="color" id="pearl-1" value="#ffd166"></label>
+          <label class="row">Pearl 2<input type="color" id="pearl-2" value="#6ee7d8"></label>
+          <label class="row">Pearl 3<input type="color" id="pearl-3" value="#f4a6c8"></label>
+          <button id="pearl-auto" type="button">Use mood colors</button>
+        </fieldset>
+        <div id="glass-options">
+          <label class="slider">Page tint<input id="glass-opacity" type="range" min="20" max="90"><output id="glass-opacity-val"></output></label>
+          <p class="muted" id="surface-note">Tint and color tuning apply to the page and rounded panels. Lower the tint to see more of Visi.</p>
+          <label class="slider">Blur<input id="glass-blur" type="range" min="0" max="24"><output id="glass-blur-val"></output></label>
+        </div>
+        <details id="site-color-panel">
+          <summary>Color tune this website</summary>
+          <p id="site-color-origin" class="muted">Settings are saved per website.</p>
+          <label class="row">Enable color tuning<input id="site-color-enabled" type="checkbox"></label>
+          <label class="slider">Hue<input id="site-hue" type="range" min="-180" max="180" value="0"><output id="site-hue-val">0°</output></label>
+          <label class="slider">Saturation<input id="site-saturation" type="range" min="0" max="200" value="100"><output id="site-saturation-val">100%</output></label>
+          <label class="slider">Brightness<input id="site-brightness" type="range" min="50" max="150" value="100"><output id="site-brightness-val">100%</output></label>
+          <label class="slider">Contrast<input id="site-contrast" type="range" min="50" max="150" value="100"><output id="site-contrast-val">100%</output></label>
+          <button id="site-color-reset" type="button">Reset this website</button>
+        </details>
+        <label class="row">Keep Visi still<input id="still" type="checkbox"></label>
+        <label class="row">Follow pointer<input id="follow" type="checkbox"></label>
+        <button id="btn-gaze">Highlight a page control</button>
+        <p id="gaze-readout" role="status" class="muted"></p>
+      </section>
+    </main>
+  </body>
+</html>

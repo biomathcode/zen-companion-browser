@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:">
+    <title>Zen • Home</title>
+    <link rel="stylesheet" href="./src/ui.css">
+    <link rel="stylesheet" href="./src/companion.css">
+    <script type="module" src="./src/companion.ts"></script>
+  </head>
+  <body>
+    <main>
+      <div id="portrait">
+        <div class="orbit" aria-hidden="true"></div>
+        <visi-avatar id="avatar" figure="lantern" framing="face" resting-mood="warm" spikiness="0.08" pearls="false" follow-pointer="false"></visi-avatar>
+      </div>
+      <section id="home">
+        <h1 id="greeting" aria-live="polite">Take a moment.</h1>
+        <p id="caption">I’m Visi, your breathing companion.</p>
+        <div class="actions">
+          <button id="btn-meditate" class="primary"><span data-icon="wind"></span><span id="session-action">Breathe with me</span></button>
+          <select id="pace" aria-label="Breathing pattern in seconds">
+          <option value="gentle">4 in · 6 out</option>
+          <option value="even">4 in · 4 out</option>
+          <option value="hold">4 in · 2 hold · 6 out</option>
+        </select>
+        </div>
+        <div class="check-in">
+          <div id="conversation" hidden>
+            <div class="row"><small>Private check-in · Scripted replies on this device</small><button id="clear" class="icon" data-icon="close" aria-label="Clear conversation"></button></div>
+            <div id="messages" role="log" aria-label="Conversation with Visi" tabindex="0"></div>
+          </div>
+          <form id="chat">
+            <span data-icon="chat"></span>
+            <input id="message" aria-label="Message Visi" placeholder="How are you feeling?" maxlength="320" autocomplete="off" required>
+            <button class="primary" aria-label="Send message" data-icon="send"></button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <button id="privacy"><span data-icon="shield"></span><span id="signal">Camera off · Privacy</span></button>
+      <button id="customize"><span data-icon="settings"></span>Customize</button>
+    </footer>
+  </body>
+</html>

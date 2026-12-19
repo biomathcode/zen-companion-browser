@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:">
+    <title>Zen Browser</title>
+    <link rel="stylesheet" href="./src/ui.css">
+    <link rel="stylesheet" href="./src/chrome.css">
+    <script type="module" src="./src/chrome.ts"></script>
+  </head>
+  <body>
+    <nav aria-label="Browser controls">
+      <button id="btn-home" title="Zen home" aria-label="Zen home"><span data-icon="leaf"></span>Zen</button>
+      <button class="icon" id="btn-back" title="Back" aria-label="Back" data-icon="back" disabled></button>
+      <button class="icon" id="btn-forward" title="Forward" aria-label="Forward" data-icon="forward" disabled></button>
+      <button class="icon" id="btn-reload" title="Reload" aria-label="Reload" data-icon="reload"></button>
+      <form id="url-form">
+        <span data-icon="search"></span>
+        <input id="url-input" aria-label="Search or enter address" placeholder="Search or enter address" spellcheck="false" autocomplete="off">
+      </form>
+      <button id="btn-pause" aria-haspopup="dialog">
+        <span id="sensing-dot"></span><span id="sensing-label" role="status">Camera off</span><span id="action"></span>
+      </button>
+      <button id="btn-colors" title="Tune colors for this website" aria-label="Tune colors for this website"><span data-icon="sparkles"></span><span>Page colors</span></button>
+      <button id="btn-privacy" class="icon" data-icon="shield" title="Privacy and camera" aria-label="Privacy and camera" aria-haspopup="dialog"></button>
+      <button id="btn-theme" class="icon" aria-label="Switch to light theme" title="Switch to light theme" data-icon="sun"></button>
+      <button id="btn-drawer" aria-expanded="false"><span data-icon="panel"></span><span id="drawer-label">Companion</span></button>
+    </nav>
+    <div id="tab-strip" role="tablist" aria-label="Open tabs">
+      <button id="btn-new-tab" type="button" title="New tab (⌘/Ctrl+T)" aria-label="New tab">+</button>
+    </div>
+    <dialog id="consent-modal" aria-labelledby="privacy-title" aria-describedby="privacy-intro">
+      <div class="row"><h1 id="privacy-title">Your privacy</h1>
+        <button class="icon" id="btn-close-modal" data-icon="close" aria-label="Close without saving" autofocus></button>
+      </div>
+      <p id="privacy-intro">Breathing, check-ins and browsing work with the camera off. The camera starts only after you review and confirm here, each time.</p>
+      <label><input type="checkbox" id="opt-camera"><span><strong>Use my camera for this session</strong>
+        SmartSpectra estimates breathing, pulse, heart rate variability and facial cues on this device. Frames stay in memory. Presage checks the SDK key online. Websites have no access.</span></label>
+      <div id="peek">
+        <video id="self-view-video" muted autoplay playsinline aria-label="Mirrored camera preview"></video>
+        <div><strong id="status-text">Camera off</strong><p id="validation-hint" role="status"></p><button id="stop-preview">Stop camera</button><button id="retry-camera" hidden>Save and retry camera</button></div>
+      </div>
+      <label><input type="checkbox" id="opt-rates-only"><span><strong>Use only pulse and breathing</strong>Skip HRV and facial cues if model loading is slow.</span></label>
+      <label><input type="checkbox" id="opt-telemetry"><span><strong>Share SDK diagnostics with Presage</strong>Send session and device information to help improve SmartSpectra.</span></label>
+      <label><input type="checkbox" id="opt-journal"><span><strong>Keep a session journal on this device</strong>Save time, mood and vital averages on this device. Visi uses three-second averages from the last camera session with readings while the camera is off. Erase them below.</span></label>
+      <details>
+        <summary>Journal &amp; data controls</summary>
+        <div id="journal-box"></div>
+        <button id="btn-revoke">Revoke all permissions and erase journal</button>
+      </details>
+      <p class="shortcut">Stop the camera anytime with <kbd>⌘ / Ctrl + Shift + P</kbd></p>
+      <div class="row" id="decisions">
+        <button id="btn-manual-only">Keep camera off</button>
+        <button id="btn-save-consent" class="primary">Save choices</button>
+      </div>
+    </dialog>
+  </body>
+</html>
